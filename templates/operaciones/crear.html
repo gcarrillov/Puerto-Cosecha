@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Crear operación{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h2 class="mb-4">Crear operación comercial</h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <h5 class="mb-3">Producto seleccionado</h5>
+            <p>
+                <strong>{{ producto.nombre }}</strong>  
+                <br>
+                País de origen: {{ producto.pais_origen }}  
+                <br>
+                Precio unitario: {{ producto.precio_unitario }}  
+                <br>
+                Stock disponible: {{ producto.stock }}
+            </p>
+
+            <hr>
+
+            <form method="post">
+                {% csrf_token %}
+                <div class="mb-3">
+                    {{ form.as_p }}
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Crear operación
+                </button>
+
+                <a href="{% url 'detalle_producto' producto.pk %}" class="btn btn-secondary ms-2">
+                    ← Volver al producto
+                </a>
+            </form>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

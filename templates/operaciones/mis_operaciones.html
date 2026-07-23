@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Mis operaciones{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h2 class="mb-4">Mis operaciones comerciales</h2>
+
+    {# Mensaje informativo cuando no hay perfil / no es empresa / etc. #}
+    {% if mensaje %}
+        <div class="alert alert-info">
+            {{ mensaje }}
+        </div>
+    {% endif %}
+
+    {% if operaciones %}
+    
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Fecha</th>
+                    <th>Tipo</th>
+                    <th>Producto</th>
+                    <th>Cantidad</th>
+                    <th>Incoterm</th>
+                    <th>Estado</th>
+                    <th>Moneda</th>
+                    <th>Precio total</th>
+                    <th></th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for op in operaciones %}
+                <tr>
+                    <td>{{ op.fecha_creacion|date:"d/m/Y H:i" }}</td>
+                    <td>{{ op.get_tipo_operacion_display }}</td>
+                    <td>{{ op.producto.nombre }}</td>
+                    <td>{{ op.cantidad }}</td>
+                    <td>{{ op.incoterm }}</td>
+
+                    <td>
+                        {% if op.estado == "pendiente" %}
+                            <span class="badge bg-warning text-dark">Pendiente</span>
+                        {% elif op.estado == "en_proceso" %}
+                            <span class="badge bg-info text-dark">En proceso</span>
+                        {% elif op.estado == "en_transito" %}
+                            <span class="badge bg-primary">En tránsito</span>
+                        {% elif op.estado == "finalizado" %}
+                            <span class="badge bg-success">Finalizado</span>
+                        {% elif op.estado == "cancelado" %}
+                            <span class="badge bg-danger">Cancelado</span>
+                        {% endif %}
+                    </td>
+
+                    <td>{{ op.moneda }}</td>
+                    <td><strong>{{ op.precio_total }}</strong></td>
+
+                    <td>
+                        <a href="{% url 'detalle_operacion' op.id %}" class="btn btn-sm btn-outline-primary">
+                            Ver detalle
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+    {% else %}
+        {# Solo mostramos este texto si no hay mensaje específico #}
+        {% if not mensaje %}
+            <p class="text-muted mt-3">No tienes operaciones registradas.</p>
+        {% endif %}
+    {% endif %}
+
+</div>
+{% endblock %}
